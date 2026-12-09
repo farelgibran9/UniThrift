@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniThrift — Hemat, Sirkular, Se-Kampus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            uni: { dark: '#124031', primary: '#1E6B4B', mint: '#7EC8A4', soft: '#EAF3EE', orange: '#F28C28', orangeHover: '#D97716' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F6FAF8; color: #124031; }
+    .font-heading { font-family: 'Lora', Georgia, serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeUp { animation: fadeUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP SWITCHER BAR -->
+  <div class="sticky top-0 z-50 bg-uni-dark text-white border-b border-white/15 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-uni-orange flex items-center justify-center font-bold text-white shadow">U</div>
+        <div>
+          <div class="text-sm font-bold leading-tight">UniThrift Prototype</div>
+          <div class="text-[11px] text-uni-mint tracking-wider uppercase">Hemat, Sirkular, Se-Kampus</div>
+        </div>
+      </div>
+      <div class="bg-white/10 p-1 rounded-xl flex items-center gap-1">
+        <button onclick="switchPrototypeMode('web')" id="btn-mode-web" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-uni-dark shadow">
+          🌐 Website
+        </button>
+        <button onclick="switchPrototypeMode('app')" id="btn-mode-app" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/10">
+          📱 Aplikasi Mobile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODE 1: WEBSITE ==================== -->
+  <div id="view-web" class="flex-1">
+    <header class="bg-white/95 backdrop-blur border-b border-uni-dark/10 sticky top-[54px] z-40">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+        <a href="#" class="font-heading text-2xl font-bold text-uni-dark">Uni<span class="text-uni-primary">Thrift</span></a>
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-uni-dark/80">
+          <a href="#tentang" class="hover:text-uni-primary">Tentang</a>
+          <a href="#kategori" class="hover:text-uni-primary">3 Kategori</a>
+          <a href="#cara-pakai" class="hover:text-uni-primary">Cara Pakai</a>
+          <a href="#kemitraan" class="hover:text-uni-primary">Kemitraan UMKM</a>
+        </nav>
+        <button onclick="switchPrototypeMode('app')" class="px-4 py-2 rounded-xl bg-uni-orange hover:bg-uni-orangeHover text-white text-sm font-semibold shadow-sm transition">
+          Coba Demo Aplikasi →
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="tentang" class="bg-uni-dark text-white">
+      <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-uni-mint text-xs font-semibold">
+            🎓 Eksklusif Komunitas Mahasiswa Terverifikasi
+          </span>
+          <h1 class="font-heading text-4xl md:text-5xl font-bold leading-tight">
+            Hemat, Sirkular, <span class="text-uni-orange">Se-Kampus.</span>
+          </h1>
+          <p class="text-white/80 text-base leading-relaxed">
+            Marketplace khusus anak kampus untuk mencari <strong>perlengkapan kost murah</strong>, menjual <strong>preloved fashion</strong>, dan memesan <strong>makanan kantin & UMKM</strong> sekitar kampus.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button onclick="showToast('Mengalihkan ke Google Play Store...')" class="flex items-center gap-2.5 bg-white text-uni-dark px-4 py-2.5 rounded-xl font-semibold text-sm hover:bg-uni-soft transition shadow">
+              <span>▶</span>
+              <div class="text-left leading-tight"><div class="text-[10px] opacity-70">Tersedia di</div><div>Google Play Store</div></div>
+            </button>
+            <button onclick="showToast('Mengalihkan ke Apple App Store...')" class="flex items-center gap-2.5 bg-uni-primary border border-white/20 text-white px-4 py-2.5 rounded-xl font-semibold text-sm hover:bg-uni-primary/80 transition">
+              <span></span>
+              <div class="text-left leading-tight"><div class="text-[10px] opacity-80">Download di</div><div>App Store</div></div>
+            </button>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-5 text-xs text-uni-mint">
+            <span>✓ Verifikasi KTM / Email Kampus</span>
+            <span>✓ COD Titik Temu Kampus</span>
+            <span>✓ E-Wallet</span>
+          </div>
+        </div>
+
+        <div class="bg-white/10 border border-white/15 rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-uni-mint">Preview Ekosistem UniThrift</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-uni-orange text-[11px] font-bold">Live Demo</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white text-uni-dark p-3.5 rounded-2xl text-center space-y-1.5 shadow">
+              <div class="text-2xl">🛋️</div>
+              <div class="font-bold text-xs">Kost Essentials</div>
+              <div class="text-[10px] text-gray-500">Kasur, Rak, Lampu</div>
+            </div>
+            <div class="bg-white text-uni-dark p-3.5 rounded-2xl text-center space-y-1.5 shadow">
+              <div class="text-2xl">👕</div>
+              <div class="font-bold text-xs">Preloved Fashion</div>
+              <div class="text-[10px] text-gray-500">Jaket, Baju, Sepatu</div>
+            </div>
+            <div class="bg-white text-uni-dark p-3.5 rounded-2xl text-center space-y-1.5 shadow">
+              <div class="text-2xl">🍴</div>
+              <div class="font-bold text-xs">Food Corner</div>
+              <div class="text-[10px] text-gray-500">Kantin & UMKM</div>
+            </div>
+          </div>
+          <div class="bg-uni-soft text-uni-dark rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-uni-primary">Titik Temu Teraman</div>
+              <div class="text-sm font-bold">COD Kantin Pusat / Perpustakaan</div>
+            </div>
+            <button onclick="switchPrototypeMode('app')" class="px-3.5 py-2 bg-uni-dark text-white rounded-xl text-xs font-semibold hover:bg-uni-primary transition">Buka App →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Kategori -->
+    <section id="kategori" class="max-w-6xl mx-auto px-4 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-uni-primary">Solusi Kami</span>
+        <h2 class="font-heading text-3xl font-bold mt-1">3 Kategori Utama Mahasiswa</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-uni-soft rounded-3xl p-6 border border-uni-primary/10">
+          <div class="w-11 h-11 rounded-2xl bg-uni-primary text-white flex items-center justify-center text-xl mb-3">🛋️</div>
+          <h3 class="text-lg font-bold mb-1.5">Kost Essentials</h3>
+          <p class="text-sm text-gray-700 mb-4">Perlengkapan kost bekas maupun baru: kasur lipat, rak, lampu, alat masak dengan harga ramah kantong.</p>
+          <button onclick="openAppWithCategory('kost')" class="text-xs font-bold text-uni-primary hover:underline">Lihat Produk Kost di App →</button>
+        </div>
+        <div class="bg-uni-soft rounded-3xl p-6 border border-uni-primary/10">
+          <div class="w-11 h-11 rounded-2xl bg-uni-primary text-white flex items-center justify-center text-xl mb-3">👕</div>
+          <h3 class="text-lg font-bold mb-1.5">Preloved Fashion</h3>
+          <p class="text-sm text-gray-700 mb-4">Baju, celana, jaket, dan sepatu preloved dari sesama mahasiswa dengan kondisi dan harga yang jelas.</p>
+          <button onclick="openAppWithCategory('fashion')" class="text-xs font-bold text-uni-primary hover:underline">Lihat Fashion di App →</button>
+        </div>
+        <div class="bg-uni-soft rounded-3xl p-6 border border-uni-primary/10">
+          <div class="w-11 h-11 rounded-2xl bg-uni-orange text-white flex items-center justify-center text-xl mb-3">🍴</div>
+          <h3 class="text-lg font-bold mb-1.5">Food Corner</h3>
+          <p class="text-sm text-gray-700 mb-4">Makanan ringan dan berat dari mahasiswa wirausaha dan UMKM kantin sekitar kampus.</p>
+          <button onclick="openAppWithCategory('food')" class="text-xs font-bold text-uni-orange hover:underline">Pesan Makanan di App →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Pakai -->
+    <section id="cara-pakai" class="bg-white border-y border-gray-200/70 py-14">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-uni-primary">Cara Pakai</span>
+          <h2 class="font-heading text-3xl font-bold mt-1">Transaksi Aman Sesama Mahasiswa</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
+          <div class="p-5 rounded-2xl bg-[#F6FAF8] border border-uni-primary/10">
+            <div class="w-8 h-8 rounded-full bg-uni-dark text-white font-bold flex items-center justify-center text-sm mb-3">1</div>
+            <h4 class="font-bold mb-1 text-sm">Verifikasi KTM / Email</h4>
+            <p class="text-xs text-gray-600">Daftar memakai email kampus atau KTM agar hanya mahasiswa terverifikasi yang bertransaksi.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#F6FAF8] border border-uni-primary/10">
+            <div class="w-8 h-8 rounded-full bg-uni-dark text-white font-bold flex items-center justify-center text-sm mb-3">2</div>
+            <h4 class="font-bold mb-1 text-sm">Cari / Jual Barang</h4>
+            <p class="text-xs text-gray-600">Temukan kebutuhan kost & makanan atau posting barang tak terpakai di kostmu.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#F6FAF8] border border-uni-primary/10">
+            <div class="w-8 h-8 rounded-full bg-uni-dark text-white font-bold flex items-center justify-center text-sm mb-3">3</div>
+            <h4 class="font-bold mb-1 text-sm">Chat & Titik COD</h4>
+            <p class="text-xs text-gray-600">Gunakan chat in-app dan sepakati COD di titik temu aman seperti Perpus atau Kantin.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#F6FAF8] border border-uni-primary/10">
+            <div class="w-8 h-8 rounded-full bg-uni-orange text-white font-bold flex items-center justify-center text-sm mb-3">4</div>
+            <h4 class="font-bold mb-1 text-sm">E-Wallet & Rating</h4>
+            <p class="text-xs text-gray-600">Bayar praktis pakai E-Wallet atau tunai saat COD, lalu beri rating penjual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kemitraan -->
+    <section id="kemitraan" class="max-w-6xl mx-auto px-4 py-14">
+      <div class="bg-uni-dark text-white rounded-3xl p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-uni-mint/20 text-uni-mint text-xs font-bold">Kemitraan</span>
+          <h2 class="font-heading text-3xl font-bold">Gabung Mitra UMKM Kantin & Campus Ambassador</h2>
+          <p class="text-white/80 text-sm">Jangkau ratusan hingga ribuan mahasiswa aktif di sekitar kampus Anda melalui satu aplikasi terpusat.</p>
+        </div>
+        <form onsubmit="handlePartnershipSubmit(event)" class="bg-white text-uni-dark p-6 rounded-2xl space-y-3 shadow-xl">
+          <h3 class="font-bold text-base">Daftar Kemitraan</h3>
+          <select id="partner-type" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+            <option>UMKM Makanan / Kantin Kampus</option>
+            <option>Campus Ambassador (Mahasiswa)</option>
+            <option>Seller Premium Mahasiswa</option>
+          </select>
+          <input type="text" required placeholder="Nama Usaha / Nama Lengkap" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <input type="text" required placeholder="Nama Kampus" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+            <input type="tel" required placeholder="No. WhatsApp" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm">
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-uni-orange hover:bg-uni-orangeHover text-white font-bold text-sm transition">
+            Kirim Pendaftaran Mitra
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="bg-uni-soft border-t border-uni-primary/10 py-8">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-xs text-gray-700">
+        <div>
+          <div class="font-heading text-lg font-bold text-uni-dark">UniThrift</div>
+          <p class="mt-1">Hemat, Sirkular, Se-Kampus. • Tugas Kewirausahaan</p>
+        </div>
+        <div>
+          <div class="font-bold text-uni-dark mb-1">Tim Penyusun:</div>
+          <div>1. 202380128 - Nabil Hasan Pratomo | 2. 202480055 - Abednego Michael | 3. 202580076 - Farel Aditya Gibran</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODE 2: APLIKASI MOBILE ==================== -->
+  <div id="view-app" class="hidden flex-1 py-6 px-4 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 max-w-6xl mx-auto w-full">
+    <!-- Panduan Demo -->
+    <div class="w-full lg:w-80 space-y-4 order-2 lg:order-1">
+      <div class="bg-white rounded-2xl p-5 border border-uni-primary/15 shadow-sm space-y-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-uni-primary">Panduan Demo App</span>
+        <p class="text-xs text-gray-600">Klik menu di layar HP untuk mencoba seluruh alur:</p>
+        <ul class="text-xs text-gray-700 space-y-1.5">
+          <li>✅ <strong>Filter & Cari:</strong> Kost, Fashion, & Food Corner.</li>
+          <li>✅ <strong>Detail & Chat:</strong> Negosiasi & titik COD kampus.</li>
+          <li>✅ <strong>Jual (+):</strong> Upload barang dan langsung tampil di Beranda.</li>
+          <li>✅ <strong>Checkout:</strong> Pilih COD / Antar Kost & bayar UniPay.</li>
+        </ul>
+      </div>
+      <div class="bg-uni-dark text-white rounded-2xl p-4 space-y-1">
+        <div class="text-[11px] text-uni-mint">Akun Simulasi: Nabil Hasan P. (✓ KTM)</div>
+        <div class="text-xs">Saldo UniPay: <strong class="text-uni-orange" id="guide-balance">Rp 250.000</strong></div>
+      </div>
+    </div>
+
+    <!-- Phone Frame -->
+    <div class="order-1 lg:order-2 flex justify-center">
+      <div class="w-[375px] h-[730px] bg-gray-900 rounded-[44px] p-3 shadow-2xl border-[3px] border-gray-800 relative flex flex-col">
+        <div class="w-28 h-5 bg-gray-900 rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-30"></div>
+        <div class="bg-[#F6FAF8] flex-1 rounded-[34px] overflow-hidden flex flex-col relative">
+          <div class="bg-uni-dark text-white px-6 pt-3 pb-1.5 flex justify-between items-center text-[11px] shrink-0">
+            <span>09:41</span><span>5G • 🔋 94%</span>
+          </div>
+
+          <div id="app-screen-content" class="flex-1 overflow-y-auto no-scrollbar pb-20"></div>
+
+          <!-- Bottom Navigation -->
+          <div class="absolute bottom-0 inset-x-0 bg-white border-t border-gray-200 px-3 py-2 flex justify-around items-center z-20">
+            <button onclick="setAppTab('home')" id="nav-home" class="app-nav-btn flex flex-col items-center gap-0.5 text-uni-primary font-bold">
+              <span class="text-lg">🏠</span><span class="text-[10px]">Beranda</span>
+            </button>
+            <button onclick="setAppTab('chat')" id="nav-chat" class="app-nav-btn flex flex-col items-center gap-0.5 text-gray-400">
+              <span class="text-lg relative">💬<span class="w-2 h-2 bg-uni-orange rounded-full absolute -top-0.5 -right-1"></span></span>
+              <span class="text-[10px]">Chat</span>
+            </button>
+            <button onclick="setAppTab('sell')" id="nav-sell" class="flex flex-col items-center -mt-5">
+              <div class="w-11 h-11 rounded-full bg-uni-orange text-white flex items-center justify-center text-xl font-bold shadow-lg border-4 border-[#F6FAF8]">+</div>
+              <span class="text-[10px] font-semibold text-uni-dark">Jual</span>
+            </button>
+            <button onclick="setAppTab('cart')" id="nav-cart" class="app-nav-btn flex flex-col items-center gap-0.5 text-gray-400 relative">
+              <span class="text-lg">🛒</span>
+              <span id="cart-badge" class="hidden absolute -top-1 right-0 bg-uni-orange text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+              <span class="text-[10px]">Keranjang</span>
+            </button>
+            <button onclick="setAppTab('profile')" id="nav-profile" class="app-nav-btn flex flex-col items-center gap-0.5 text-gray-400">
+              <span class="text-lg">👤</span><span class="text-[10px]">Akun</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden bg-uni-dark text-white px-4 py-3 rounded-xl shadow-xl border border-uni-mint/30 text-xs sm:text-sm font-medium flex items-center gap-2">
+    <span class="text-uni-orange">●</span><span id="toast-message">Notifikasi</span>
+  </div>
+
+  <script>
+    let currentTab = 'home', selectedCategory = 'all', searchQuery = '', selectedProductId = null;
+    let walletBalance = 250000, isSellerPremium = false;
+
+    const products = [
+      { id: 1, name: 'Kasur Lipat Busa 90x200', category: 'kost', categoryLabel: 'Kost Essentials', price: 185000, condition: 'Preloved • Mulus 95%', seller: 'Dimas (Teknik ’23)', verifiedType: 'KTM', rating: '4.9', codPoint: 'Perpus Pusat', emoji: '🛏️', bg: 'bg-emerald-50', desc: 'Baru dipakai 1 semester, busa masih empuk dan sarung bersih. Cocok untuk mahasiswa baru.' },
+      { id: 2, name: 'Jaket Parka Kanvas Olive', category: 'fashion', categoryLabel: 'Preloved Fashion', price: 85000, condition: 'Preloved • Size L', seller: 'Nabila (DKV ’24)', verifiedType: 'KTM', rating: '4.8', codPoint: 'Taman Fakultas', emoji: '🧥', bg: 'bg-teal-50', desc: 'Warna masih pekat, resleting lancar. Dijual karena lemari kost penuh.' },
+      { id: 3, name: 'Nasi Ayam Geprek + Es Teh', category: 'food', categoryLabel: 'Food Corner', price: 18000, condition: 'Fresh • Siap Antar', seller: 'Warung Mbak Rina', verifiedType: 'Mitra UMKM', rating: '4.9', codPoint: 'Kantin Blok B', emoji: '🍛', bg: 'bg-orange-50', desc: 'Paket hemat anak kost! Pilih level pedas 1–5 dengan sambal bawang atau matah.' },
+      { id: 4, name: 'Panci Listrik + Kukusan', category: 'kost', categoryLabel: 'Kost Essentials', price: 55000, condition: 'Preloved • Normal', seller: 'Raka (FISIP ’22)', verifiedType: 'KTM', rating: '4.7', codPoint: 'Student Center', emoji: '🍲', bg: 'bg-emerald-50', desc: 'Low watt aman untuk listrik kost, normal untuk masak mie dan kukus.' },
+      { id: 5, name: 'Sneakers Putih Ukuran 42', category: 'fashion', categoryLabel: 'Preloved Fashion', price: 120000, condition: 'Preloved • Jarang Pakai', seller: 'Bima (Ilkom ’24)', verifiedType: 'KTM', rating: '4.8', codPoint: 'Gerbang Utama', emoji: '👟', bg: 'bg-teal-50', desc: 'Baru dipakai 3x ke acara kampus. Sol tebal dan bersih lengkap dengan box.' },
+      { id: 6, name: 'Rice Bowl Chicken Katsu', category: 'food', categoryLabel: 'Food Corner', price: 20000, condition: 'Fresh • Promo Maba', seller: 'Dapur Farel (Mahasiswa)', verifiedType: 'KTM', rating: '5.0', codPoint: 'Gedung C', emoji: '🍱', bg: 'bg-orange-50', desc: 'Chicken katsu crispy saus teriyaki/mentai buatan mahasiswa. Open PO harian.' }
+    ];
+
+    let cart = [{ productId: 3, qty: 1 }];
+    let orders = [{ id: 'UT-202601', item: 'Rak Buku 4 Susun', total: 65000, method: 'COD Perpus Pusat', status: 'Selesai' }];
+    let chatMessages = [
+      { sender: 'seller', name: 'Dimas (Teknik ’23)', text: 'Halo kak! Kasur lipatnya masih ready ya, bisa cek dulu di Perpus Pusat.', time: '09:30' },
+      { sender: 'me', name: 'Kamu', text: 'Boleh nego tipis kak buat maba?', time: '09:32' },
+      { sender: 'seller', name: 'Dimas (Teknik ’23)', text: 'Boleh kak, ambil hari ini jadi Rp175.000 aja!', time: '09:35' }
+    ];
+
+    const formatRp = n => 'Rp ' + n.toLocaleString('id-ID');
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function switchPrototypeMode(mode) {
+      const w = document.getElementById('view-web'), a = document.getElementById('view-app');
+      const bw = document.getElementById('btn-mode-web'), ba = document.getElementById('btn-mode-app');
+      if (mode === 'web') {
+        w.classList.remove('hidden'); a.classList.add('hidden');
+        bw.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-uni-dark shadow';
+        ba.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/10';
+      } else {
+        w.classList.add('hidden'); a.classList.remove('hidden');
+        ba.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-uni-dark shadow';
+        bw.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-white hover:bg-white/10';
+        renderAppScreen();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAppWithCategory(cat) {
+      selectedCategory = cat; currentTab = 'home'; selectedProductId = null;
+      switchPrototypeMode('app');
+      showToast('Menampilkan kategori: ' + cat.toUpperCase());
+    }
+
+    function handlePartnershipSubmit(e) {
+      e.preventDefault();
+      showToast('Pendaftaran "' + document.getElementById('partner-type').value + '" terkirim!');
+      e.target.reset();
+    }
+
+    function setAppTab(tab) {
+      currentTab = tab; selectedProductId = null;
+      document.querySelectorAll('.app-nav-btn').forEach(b => { b.classList.remove('text-uni-primary', 'font-bold'); b.classList.add('text-gray-400'); });
+      const active = document.getElementById('nav-' + tab);
+      if (active) { active.classList.remove('text-gray-400'); active.classList.add('text-uni-primary', 'font-bold'); }
+      renderAppScreen();
+    }
+
+    function updateCartBadge() {
+      const total = cart.reduce((s, i) => s + i.qty, 0);
+      const b = document.getElementById('cart-badge');
+      if (total > 0) { b.textContent = total; b.classList.remove('hidden'); } else b.classList.add('hidden');
+      const gb = document.getElementById('guide-balance');
+      if (gb) gb.textContent = formatRp(walletBalance);
+    }
+
+    function renderAppScreen() {
+      updateCartBadge();
+      const c = document.getElementById('app-screen-content');
+      if (selectedProductId !== null) { c.innerHTML = renderProductDetail(selectedProductId); return; }
+      if (currentTab === 'home') c.innerHTML = renderHome();
+      else if (currentTab === 'chat') c.innerHTML = renderChat();
+      else if (currentTab === 'sell') c.innerHTML = renderSell();
+      else if (currentTab === 'cart') c.innerHTML = renderCart();
+      else if (currentTab === 'profile') c.innerHTML = renderProfile();
+    }
+
+    function renderHome() {
+      const filtered = products.filter(p => (selectedCategory === 'all' || p.category === selectedCategory) && p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+      return `
+        <div class="animate-fadeUp">
+          <div class="bg-uni-dark text-white px-4 pt-2 pb-5 rounded-b-3xl space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[10px] text-uni-mint">📍 Kampus Pusat • <span class="bg-uni-primary px-1.5 py-0.5 rounded text-[9px] text-white font-semibold">✓ KTM</span></div>
+                <div class="font-heading text-lg font-bold">UniThrift</div>
+              </div>
+              <button onclick="setAppTab('profile')" class="bg-white/10 px-2.5 py-1 rounded-xl text-right">
+                <div class="text-[9px] text-uni-mint">UniPay</div>
+                <div class="text-xs font-bold text-uni-orange">${formatRp(walletBalance)}</div>
+              </button>
+            </div>
+            <input type="text" value="${searchQuery}" oninput="searchQuery=this.value; renderAppScreen();" placeholder="🔍 Cari kasur kost, jaket, atau geprek..." class="w-full bg-white text-uni-dark text-xs rounded-xl px-3 py-2.5 focus:outline-none">
+          </div>
+
+          <div class="px-4 mt-3">
+            <div class="bg-gradient-to-r from-uni-primary to-uni-dark text-white rounded-2xl p-3 flex items-center justify-between">
+              <div><div class="text-[10px] font-bold text-uni-mint">HEMAT, SIRKULAR, SE-KAMPUS</div><div class="text-xs font-bold">Bebas Ongkir COD Titik Temu!</div></div>
+              <span class="text-2xl">🎓</span>
+            </div>
+          </div>
+
+          <div class="px-4 mt-3 flex gap-2 overflow-x-auto no-scrollbar">
+            ${[{id:'all',l:'Semua'},{id:'kost',l:'🛋️ Kost'},{id:'fashion',l:'👕 Fashion'},{id:'food',l:'🍴 Food'}].map(x => `
+              <button onclick="selectedCategory='${x.id}'; renderAppScreen();" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${selectedCategory===x.id?'bg-uni-dark text-white':'bg-white text-uni-dark border border-gray-200'}">${x.l}</button>
+            `).join('')}
+          </div>
+
+          <div class="px-4 mt-3 grid grid-cols-2 gap-2.5">
+            ${filtered.map(p => `
+              <div onclick="selectedProductId=${p.id}; renderAppScreen();" class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm cursor-pointer flex flex-col">
+                <div class="${p.bg} h-24 flex items-center justify-center text-4xl relative">
+                  ${p.emoji}
+                  <span class="absolute top-2 left-2 bg-white/90 text-uni-dark text-[9px] font-bold px-1.5 py-0.5 rounded">${p.verifiedType==='KTM'?'✓ KTM':'🏪 Mitra'}</span>
+                </div>
+                <div class="p-2.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="text-[9px] text-uni-primary font-semibold">${p.categoryLabel}</div>
+                    <div class="text-xs font-bold text-uni-dark leading-snug">${p.name}</div>
+                  </div>
+                  <div class="mt-1.5">
+                    <div class="text-xs font-extrabold text-uni-orange">${formatRp(p.price)}</div>
+                    <div class="text-[9px] text-gray-500 flex justify-between mt-0.5"><span>📍 ${p.codPoint}</span><span>⭐ ${p.rating}</span></div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderProductDetail(id) {
+      const p = products.find(i => i.id === id);
+      if (!p) return renderHome();
+      return `
+        <div class="animate-fadeUp bg-white min-h-full">
+          <div class="p-3 flex items-center justify-between border-b sticky top-0 bg-white z-10">
+            <button onclick="selectedProductId=null; renderAppScreen();" class="w-8 h-8 rounded-full bg-uni-soft font-bold text-sm">←</button>
+            <span class="text-xs font-bold">Detail Produk</span>
+            <button onclick="showToast('Link produk disalin!')" class="w-8 h-8 rounded-full bg-uni-soft text-xs">🔗</button>
+          </div>
+          <div class="${p.bg} h-44 flex items-center justify-center text-7xl relative">
+            ${p.emoji}<span class="absolute bottom-2 left-3 bg-white px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow">${p.condition}</span>
+          </div>
+          <div class="p-4 space-y-3.5">
+            <div>
+              <span class="text-[10px] font-bold text-uni-primary bg-uni-soft px-2 py-0.5 rounded">${p.categoryLabel}</span>
+              <h2 class="text-base font-bold mt-1">${p.name}</h2>
+              <div class="text-xl font-extrabold text-uni-orange">${formatRp(p.price)}</div>
+            </div>
+            <div class="bg-[#F6FAF8] p-3 rounded-2xl border border-uni-primary/10 text-xs">
+              <div class="font-bold">${p.seller}</div>
+              <div class="text-[10px] text-uni-primary font-semibold">${p.verifiedType==='KTM'?'✓ Mahasiswa Terverifikasi':'🏪 Mitra UMKM Kantin'} • ⭐ ${p.rating}</div>
+            </div>
+            <div class="bg-orange-50 p-3 rounded-2xl border border-orange-200 text-xs">
+              <div class="font-bold">📍 Titik COD: ${p.codPoint}</div>
+              <div class="text-[10px] text-gray-600">Bebas ongkir sesama kampus</div>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed">${p.desc}</p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button onclick="openChat('${p.seller}','${p.name}')" class="py-2.5 rounded-xl border border-uni-primary text-uni-primary font-bold text-xs">💬 Chat Penjual</button>
+              <button onclick="addToCart(${p.id})" class="py-2.5 rounded-xl bg-uni-orange text-white font-bold text-xs">+ Keranjang</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function openChat(seller, name) {
+      chatMessages.push({ sender: 'me', name: 'Kamu', text: `Halo (${seller}), apakah "${name}" masih ready untuk COD?`, time: 'Baru saja' });
+      setAppTab('chat');
+      setTimeout(() => {
+        chatMessages.push({ sender: 'seller', name: seller, text: 'Halo! Masih ready kak, bisa COD di kampus hari ini 👍', time: 'Baru saja' });
+        if (currentTab === 'chat') renderAppScreen();
+      }, 800);
+    }
+
+    function renderChat() {
+      return `
+        <div class="animate-fadeUp flex flex-col h-full">
+          <div class="bg-uni-dark text-white p-4"><h2 class="font-bold text-sm">Chat Penjual & Titik COD</h2></div>
+          <div class="flex-1 p-3 space-y-2 overflow-y-auto">
+            ${chatMessages.map(m => `
+              <div class="flex flex-col ${m.sender==='me'?'items-end':'items-start'}">
+                <div class="max-w-[82%] px-3 py-2 rounded-2xl text-xs ${m.sender==='me'?'bg-uni-primary text-white':'bg-white border border-gray-200'}">
+                  ${m.sender!=='me'?`<div class="text-[9px] font-bold text-uni-primary">${m.name}</div>`:''}<div>${m.text}</div>
+                </div>
+                <span class="text-[9px] text-gray-400 px-1">${m.time}</span>
+              </div>`).join('')}
+          </div>
+          <form onsubmit="sendMsg(event)" class="p-3 bg-white border-t flex gap-2">
+            <input id="chat-in" type="text" required placeholder="Ketik pesan..." class="flex-1 text-xs px-3 py-2 rounded-xl bg-gray-100 focus:outline-none">
+            <button type="submit" class="px-3.5 py-2 bg-uni-orange text-white rounded-xl text-xs font-bold">Kirim</button>
+          </form>
+        </div>`;
+    }
+
+    function sendMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chat-in');
+      if (!inp.value.trim()) return;
+      chatMessages.push({ sender: 'me', name: 'Kamu', text: inp.value.trim(), time: 'Baru saja' });
+      renderAppScreen();
+      setTimeout(() => { chatMessages.push({ sender: 'seller', name: 'Penjual', text: 'Siap kak, ditunggu di titik temu ya!', time: 'Baru saja' }); if (currentTab==='chat') renderAppScreen(); }, 700);
+    }
+
+    function renderSell() {
+      return `
+        <div class="animate-fadeUp">
+          <div class="bg-uni-dark text-white p-4"><h2 class="font-bold text-sm">Jual Barang / Makanan</h2></div>
+          <form onsubmit="submitSell(event)" class="p-4 space-y-3">
+            <div class="bg-white p-3.5 rounded-2xl border space-y-2.5">
+              <input id="s-name" type="text" required placeholder="Nama Barang (mis: Kipas Angin Meja)" class="w-full text-xs px-3 py-2 rounded-xl border">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="s-cat" class="text-xs px-2.5 py-2 rounded-xl border bg-white">
+                  <option value="kost">Kost Essentials</option><option value="fashion">Preloved Fashion</option><option value="food">Food Corner</option>
+                </select>
+                <input id="s-price" type="number" required min="1000" placeholder="Harga (Rp)" class="text-xs px-3 py-2 rounded-xl border">
+              </div>
+              <select id="s-cod" class="w-full text-xs px-2.5 py-2 rounded-xl border bg-white">
+                <option>Perpus Pusat</option><option>Kantin Pusat</option><option>Student Center</option><option>Gerbang Utama</option>
+              </select>
+              <textarea id="s-desc" rows="2" required placeholder="Deskripsi kondisi barang..." class="w-full text-xs px-3 py-2 rounded-xl border"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-uni-orange text-white font-bold text-xs shadow">🚀 Tayangkan ke Marketplace</button>
+          </form>
+        </div>`;
+    }
+
+    function submitSell(e) {
+      e.preventDefault();
+      const cat = document.getElementById('s-cat').value;
+      const map = { kost:{l:'Kost Essentials',e:'📦',b:'bg-emerald-50'}, fashion:{l:'Preloved Fashion',e:'👕',b:'bg-teal-50'}, food:{l:'Food Corner',e:'🍴',b:'bg-orange-50'} };
+      products.unshift({
+        id: Date.now(), name: document.getElementById('s-name').value, category: cat, categoryLabel: map[cat].l,
+        price: parseInt(document.getElementById('s-price').value,10), condition: 'Preloved • Baru Upload',
+        seller: 'Nabil Hasan (Kamu)', verifiedType: 'KTM', rating: '5.0',
+        codPoint: document.getElementById('s-cod').value, emoji: map[cat].e, bg: map[cat].b, desc: document.getElementById('s-desc').value
+      });
+      selectedCategory = 'all'; showToast('Produk berhasil ditayangkan!'); setAppTab('home');
+    }
+
+    function addToCart(pid) {
+      const ex = cart.find(c => c.productId === pid);
+      if (ex) ex.qty++; else cart.push({ productId: pid, qty: 1 });
+      updateCartBadge(); showToast('Ditambahkan ke keranjang!');
+    }
+
+    function updQty(pid, d) {
+      const i = cart.findIndex(c => c.productId === pid);
+      if (i > -1) { cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); }
+      renderAppScreen();
+    }
+
+    function renderCart() {
+      const list = cart.map(i => ({ ...i, p: products.find(x => x.id === i.productId) })).filter(i => i.p);
+      const sub = list.reduce((s, i) => s + i.p.price * i.qty, 0);
+      return `
+        <div class="animate-fadeUp">
+          <div class="bg-uni-dark text-white p-4"><h2 class="font-bold text-sm">Keranjang & Checkout</h2></div>
+          <div class="p-4 space-y-3">
+            ${list.length===0 ? `<div class="bg-white p-6 rounded-2xl text-center text-xs space-y-2"><div class="text-3xl">🛒</div><div>Keranjang kosong</div><button onclick="setAppTab('home')" class="px-4 py-2 bg-uni-primary text-white rounded-xl font-bold">Belanja</button></div>` : `
+              ${list.map(i => `
+                <div class="bg-white p-3 rounded-2xl border flex items-center gap-2.5">
+                  <div class="${i.p.bg} w-11 h-11 rounded-xl flex items-center justify-center text-2xl">${i.p.emoji}</div>
+                  <div class="flex-1 min-w-0"><div class="text-xs font-bold truncate">${i.p.name}</div><div class="text-xs font-bold text-uni-orange">${formatRp(i.p.price)}</div></div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="updQty(${i.productId},-1)" class="w-6 h-6 bg-gray-100 rounded font-bold text-xs">-</button>
+                    <span class="text-xs font-bold">${i.qty}</span>
+                    <button onclick="updQty(${i.productId},1)" class="w-6 h-6 bg-uni-soft text-uni-primary rounded font-bold text-xs">+</button>
+                  </div>
+                </div>`).join('')}
+              <div class="bg-white p-3.5 rounded-2xl border space-y-2.5 text-xs">
+                <select id="c-del" onchange="recalc(${sub})" class="w-full px-2.5 py-2 rounded-xl border bg-white">
+                  <option value="0">COD Titik Temu Kampus (Gratis)</option>
+                  <option value="3000">Antar ke Kost (+Rp 3.000)</option>
+                </select>
+                <select id="c-pay" class="w-full px-2.5 py-2 rounded-xl border bg-white">
+                  <option value="ewallet">UniPay E-Wallet (${formatRp(walletBalance)})</option>
+                  <option value="cod">Bayar Tunai saat COD</option>
+                </select>
+                <div class="flex justify-between font-extrabold text-sm pt-1 border-t">
+                  <span>Total</span><span id="c-tot" class="text-uni-orange">${formatRp(sub)}</span>
+                </div>
+              </div>
+              <button onclick="checkout(${sub})" class="w-full py-3 rounded-xl bg-uni-orange text-white font-bold text-xs shadow">Konfirmasi Pesanan</button>
+            `}
+          </div>
+        </div>`;
+    }
+
+    function recalc(sub) { document.getElementById('c-tot').textContent = formatRp(sub + parseInt(document.getElementById('c-del').value,10)); }
+
+    function checkout(sub) {
+      const fee = parseInt(document.getElementById('c-del').value,10), pay = document.getElementById('c-pay').value, tot = sub + fee;
+      if (pay === 'ewallet') {
+        if (walletBalance < tot) { showToast('Saldo UniPay kurang! Top Up di tab Akun.'); return; }
+        walletBalance -= tot;
+      }
+      const first = products.find(p => p.id === cart[0].productId);
+      orders.unshift({ id: 'UT-' + Math.floor(100000 + Math.random()*900000), item: first.name, total: tot, method: fee===0?'COD Titik Temu':'Antar Kost', status: 'Diproses' });
+      cart = []; showToast('Pesanan berhasil dibuat!'); setAppTab('profile');
+    }
+
+    function renderProfile() {
+      return `
+        <div class="animate-fadeUp">
+          <div class="bg-uni-dark text-white p-5 rounded-b-3xl">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-uni-orange flex items-center justify-center font-bold">NH</div>
+              <div><div class="font-bold text-sm">Nabil Hasan Pratomo</div><div class="text-[11px] text-uni-mint">NIM 202380128 • ✓ KTM Terverifikasi</div></div>
+            </div>
+            <div class="mt-4 bg-white/10 rounded-2xl p-3 flex items-center justify-between">
+              <div><div class="text-[10px] text-uni-mint">Saldo UniPay</div><div class="text-base font-extrabold">${formatRp(walletBalance)}</div></div>
+              <button onclick="walletBalance+=50000; showToast('Top Up +Rp 50.000 berhasil!'); renderAppScreen();" class="px-3 py-1.5 bg-uni-orange rounded-xl text-[11px] font-bold">+ Top Up</button>
+            </div>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="bg-uni-soft border border-uni-primary/20 rounded-2xl p-3 flex items-center justify-between">
+              <div><div class="text-xs font-bold">⭐ ${isSellerPremium?'Seller Premium Aktif!':'Upgrade Seller Premium'}</div><div class="text-[10px] text-gray-600">Tampilkan produkmu paling atas</div></div>
+              <button onclick="isSellerPremium=!isSellerPremium; renderAppScreen();" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold ${isSellerPremium?'bg-uni-dark text-white':'bg-uni-primary text-white'}">${isSellerPremium?'Aktif ✓':'Coba'}</button>
+            </div>
+            <div class="text-xs font-bold">Riwayat Transaksi</div>
+            ${orders.map(o => `
+              <div class="bg-white p-3 rounded-2xl border flex justify-between items-center text-xs">
+                <div><div class="text-[10px] text-gray-400">${o.id} • ${o.method}</div><div class="font-bold">${o.item}</div><div class="font-bold text-uni-orange">${formatRp(o.total)}</div></div>
+                <span class="px-2 py-1 rounded-lg text-[10px] font-bold ${o.status==='Selesai'?'bg-emerald-50 text-uni-primary':'bg-orange-50 text-uni-orange'}">${o.status}</span>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    updateCartBadge();
+  </script>
+</body>
+</html>
